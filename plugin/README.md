@@ -2,7 +2,7 @@
 
 SendSafely is an end-to-end encrypted platform for sending files and running secure workspaces (virtual data rooms). This plugin connects Claude to your SendSafely account and adds a skill that keeps your workspaces tidy: it finds files nobody has opened in months, superseded versions, empty folders and dormant rooms, then cleans up only what you approve.
 
-Everything works from metadata: file and folder names, sizes, dates, collaborators and the workspace Activity Log. **Claude never sees, downloads or decrypts your files or secure messages.** Sending new files and reading contents stay in the SendSafely web portal.
+The cleanup skill works from metadata: file and folder names, sizes, dates, collaborators and the workspace Activity Log. **It never downloads or decrypts your files or secure messages.** The skill doesn't send new files or read contents.
 
 ## What's included
 
@@ -25,7 +25,7 @@ Try: *"Clean up my SendSafely workspaces"*, *"What in the Northwind data room ha
 - The skill reports first and changes nothing until you approve an exact list in chat.
 - It prefers the least destructive option (archive a folder, rename a file) over deleting.
 - It only cleans workspaces where you're an Owner or Manager.
-- Deletes are permanent. The connector can't back files up, so download anything you need from the portal first.
+- Deletes are permanent. The skill doesn't back files up, so download anything you need first.
 - "Not downloaded" doesn't mean "not needed": candidates are presented as suggestions, never as junk.
 
 ## Requirements

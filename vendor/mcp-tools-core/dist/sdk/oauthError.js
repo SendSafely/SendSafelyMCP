@@ -20,8 +20,11 @@ export const OAUTH_FAILURE_KEY = "oauthFailure";
 export function recordOAuthFailure(bag, kind) {
     if (bag === undefined)
         return;
-    if (bag[OAUTH_FAILURE_KEY] === undefined)
+    const recorded = bag[OAUTH_FAILURE_KEY];
+    if (recorded === undefined ||
+        (recorded === "insufficient_scope" && kind !== "insufficient_scope")) {
         bag[OAUTH_FAILURE_KEY] = kind;
+    }
 }
 const KINDS = [
     "invalid_token",
