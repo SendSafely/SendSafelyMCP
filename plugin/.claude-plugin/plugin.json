@@ -1,8 +1,8 @@
 {
   "name": "sendsafely",
   "displayName": "SendSafely",
-  "version": "1.0.0",
-  "description": "Find stale files, empty folders and dormant rooms in your SendSafely workspaces and clean them up, using the SendSafely connector. Works on metadata only; Claude never sees file contents.",
+  "version": "1.0.2",
+  "description": "Find stale files, empty folders and dormant rooms in your SendSafely workspaces and clean them up, using the SendSafely connector. The cleanup works on metadata only and never downloads or decrypts your files.",
   "author": {
     "name": "SendSafely",
     "url": "https://explore.sendsafely.com"
