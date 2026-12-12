@@ -1,6 +1,6 @@
 ---
 name: sendsafely-workspace-cleanup
-description: Find stale files and dead weight in the user's SendSafely Workspaces (virtual data rooms) and clean them up, using the hosted SendSafely connector. Use when the user wants to clean up, tidy, prune, declutter or shrink a workspace or data room; find old, unused, stale, forgotten or never-downloaded files; see what nobody has opened in N months; free up space; remove empty folders; or close out a finished deal, matter, audit or project room, even if they never say "cleanup". Works from metadata only (file names, sizes, dates, the Activity Log); it cannot open, read or back up file contents.
+description: Find stale files in the user's SendSafely Workspaces and clean them up. Use to tidy or prune a workspace, free up space, or find files nobody has opened in months. Works from metadata only.
 ---
 
 # SendSafely workspace cleanup
@@ -85,7 +85,7 @@ Finish with an **after report**: counts per action, space reclaimed, anything sk
 
 ## Example
 
-User: "Clean up the Northwind diligence room, nothing's been touched since spring."
+User: "Clean up the Northwind diligence workspace, nothing's been touched since spring."
 
 1. Scope: workspace "Northwind diligence", cutoff 1 March, anyone's downloads count.
 2. 214 files in 18 folders; Activity Log read back to 1 March (31 pages).

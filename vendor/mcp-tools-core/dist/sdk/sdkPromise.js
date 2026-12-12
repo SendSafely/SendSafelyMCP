@@ -1,5 +1,5 @@
-import { SendSafelyApiError } from "./oauthError.js";
-import { signedRequest } from "./signedFetch.js";
+import { SendSafelyApiError, oauthFailureKind } from "./oauthError.js";
+import { classifyHttpError, signedRequest } from "./signedFetch.js";
 function toErrorMessage(code, message) {
     if (message && message.length > 0)
         return message;
@@ -29,6 +29,12 @@ function withErrorListener(ss, invoke) {
                 settled = true;
                 ss.unbind("sendsafely.error", errorId);
                 resolve(value);
+            }, (err) => {
+                if (settled)
+                    return;
+                settled = true;
+                ss.unbind("sendsafely.error", errorId);
+                reject(err);
             });
         }
         catch (err) {
@@ -84,14 +90,33 @@ export function getWorkspacesPage(ss, rowIndex) {
     const query = rowIndex > 0 ? `?rowIndex=${encodeURIComponent(String(rowIndex))}` : "";
     return signedRequest(ss, `/package/workspaces/${query}`, "GET");
 }
+function oauthFailureFromRequest(ss, error) {
+    if (ss.request.strategy?.isOAuth?.() !== true)
+        return undefined;
+    if (typeof error.status !== "number")
+        return undefined;
+    const headers = new Map([
+        ["www-authenticate", error.wwwAuthenticate ?? null],
+        ["retry-after", error.retryAfter || null],
+    ]);
+    const err = classifyHttpError(error.status, {
+        get: (name) => headers.get(name.toLowerCase()) ?? null,
+    });
+    return oauthFailureKind(err) !== undefined ? err : undefined;
+}
 function fetchPackageInfoRaw(ss, packageIdOrCode) {
-    return withErrorListener(ss, (resolve) => {
+    return withErrorListener(ss, (resolve, reject) => {
         const endpoint = {
             url: `/package/${encodeURIComponent(packageIdOrCode)}/`,
             HTTPMethod: "GET",
             mimetype: "application/json",
         };
         const ajax = ss.request.sendRequest(endpoint, null, true);
+        ajax.fail((_xhr, _status, error) => {
+            const oauthErr = oauthFailureFromRequest(ss, error);
+            if (oauthErr !== undefined)
+                reject(oauthErr);
+        });
         ss.request.processAjaxData(ajax, (data) => {
             resolve(data);
         });
