@@ -4,12 +4,21 @@ import { stripPackageSecrets } from "../store/packageSecretCache.js";
 import { runTool } from "../runTool.js";
 import { safeHandler } from "../safeHandler.js";
 import { packageInformation } from "../sdk/sdkPromise.js";
+import { classifyPackageSendState, classifyPickupState, } from "../utils/packageSendState.js";
 export async function handleGetPackageInformation(args, extra, ctx) {
     return runTool("get_package_information", "Failed to retrieve package information", async () => {
         const client = await ctx.getClient(extra);
         const info = await packageInformation(client, args.package_id);
+        const classified = info.state !== undefined && info.packageType !== "WORKSPACE";
+        const pickupStatus = classified
+            ? classifyPickupState(info.state)
+            : undefined;
         return jsonResult({
             status: "success",
+            ...(classified
+                ? { send_status: classifyPackageSendState(info.state) }
+                : {}),
+            ...(pickupStatus !== undefined ? { pickup_status: pickupStatus } : {}),
             package_info: stripPackageSecrets(info),
         });
     });
@@ -26,6 +35,15 @@ export function registerGetPackageInformation(mcp, ctx) {
             "(virtual data room) packages, recipient activity is NOT carried " +
             "here; call get_activity_log for the Workspace's full Activity " +
             "Log instead. Use `packageType` on the response to decide. " +
+            "Read `send_status` rather than the raw `state`: \"sent\" (any " +
+            "PACKAGE_STATE_ACTIVE_* state), \"unsent\" (a draft), \"expired\", " +
+            "\"deleted\" or \"unknown\"; it is omitted for WORKSPACE packages, " +
+            "which are never sent, and when the API returns no state. The " +
+            "_INCOMPLETE / _PARTIALLY_COMPLETE / _COMPLETE suffix " +
+            "only tracks recipient pickup, reported for sent, expired and " +
+            "deleted packages as `pickup_status`: waiting_for_pickup (sent, " +
+            "nobody has downloaded yet), pickup_in_progress, pickup_complete, " +
+            "or not_picked_up (expired or deleted before anyone downloaded). " +
             "This tool doesn't return the package Keycode, so it can't be " +
             "used to unlock or read package contents.",
         inputSchema: {

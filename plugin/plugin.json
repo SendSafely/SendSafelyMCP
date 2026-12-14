@@ -1,0 +1,45 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "sendsafely",
+  "version": "1.0.2",
+  "description": "Send and receive encrypted files and secure messages using SendSafely.",
+  "author": {
+    "name": "SendSafely",
+    "url": "https://explore.sendsafely.com"
+  },
+  "homepage": "https://explore.sendsafely.com",
+  "repository": "https://github.com/SendSafely/SendSafelyMCP",
+  "license": "Apache-2.0",
+  "keywords": [
+    "sendsafely",
+    "secure file transfer",
+    "encryption",
+    "send files",
+    "receive files",
+    "secure message",
+    "workspace",
+    "cleanup",
+    "retention"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "SendSafely",
+        "shortDescription": "Send and receive encrypted files and secure messages using SendSafely.",
+        "longDescription": "Connects to your SendSafely account. Send files and secure messages, and open packages you received. Encryption and decryption run where your AI assistant runs its tools: on your own machine, or in the platform's code sandbox when the assistant is hosted. Find stale files, empty folders and dormant workspaces in your SendSafely Workspaces and clean up only what you approve.",
+        "developerName": "SendSafely",
+        "category": "Productivity",
+        "capabilities": ["Read", "Write"],
+        "websiteURL": "https://explore.sendsafely.com",
+        "privacyPolicyURL": "https://explore.sendsafely.com/privacy/",
+        "termsOfServiceURL": "https://explore.sendsafely.com/terms/",
+        "defaultPrompt": [
+          "Send report.pdf to alex@example.com with SendSafely",
+          "Clean up my SendSafely workspaces"
+        ],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}
