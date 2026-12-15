@@ -1,8 +1,8 @@
 {
   "name": "sendsafely",
   "displayName": "SendSafely",
-  "version": "1.0.0",
-  "description": "Find stale files, empty folders and dormant rooms in your SendSafely workspaces and clean them up, using the SendSafely connector. Works on metadata only; Claude never sees file contents.",
+  "version": "1.0.2",
+  "description": "Send and receive encrypted files and secure messages using SendSafely.",
   "author": {
     "name": "SendSafely",
     "url": "https://explore.sendsafely.com"
@@ -10,14 +10,15 @@
   "homepage": "https://explore.sendsafely.com",
   "repository": "https://github.com/SendSafely/SendSafelyMCP",
   "license": "Apache-2.0",
-  "icon": "./icon.png",
+  "icon": "./assets/icon.png",
   "keywords": [
     "sendsafely",
     "secure file transfer",
     "encryption",
-    "data room",
+    "send files",
+    "receive files",
+    "secure message",
     "workspace",
-    "virtual data room",
     "cleanup",
     "retention"
   ],

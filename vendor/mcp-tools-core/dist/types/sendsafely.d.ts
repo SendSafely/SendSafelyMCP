@@ -142,10 +142,20 @@ declare module "@sendsafely/sendsafely" {
   export interface SendSafelyAjaxPromise {
     done(callback: (data: unknown) => void): SendSafelyAjaxPromise;
     fail(
-      callback: (xhr: unknown, status: string, error: { message?: string }) => void,
+      callback: (
+        xhr: unknown,
+        status: string,
+        error: {
+          message?: string;
+          status?: number;
+          wwwAuthenticate?: string | null;
+          retryAfter?: string | null;
+        },
+      ) => void,
     ): SendSafelyAjaxPromise;
   }
   export interface SendSafelyRequest {
+    readonly strategy?: { isOAuth?(): boolean };
     sendRequest(
       endpoint: SendSafelyEndpoint,
       messageData: unknown,
