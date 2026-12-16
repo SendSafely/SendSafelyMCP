@@ -32,7 +32,7 @@ export function registerGetPackageInformation(mcp, ctx) {
             "and view history under `recipients[].confirmations` (one entry " +
             "per recipient access event; surfaced to senders in the SendSafely " +
             "UI as the recipient's \"Recipient History\"). For WORKSPACE " +
-            "(virtual data room) packages, recipient activity is NOT carried " +
+            "packages, recipient activity is NOT carried " +
             "here; call get_activity_log for the Workspace's full Activity " +
             "Log instead. Use `packageType` on the response to decide. " +
             "Read `send_status` rather than the raw `state`: \"sent\" (any " +

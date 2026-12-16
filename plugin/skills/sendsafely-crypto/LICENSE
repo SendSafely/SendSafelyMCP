@@ -206,8 +206,8 @@ Third-party software
 
 The Apache License above covers SendSafely's own code in this folder.
 
-scripts/sendsafely-crypto.mjs also contains OpenPGP.js
-(https://openpgpjs.org/), which is licensed under the GNU Lesser General
+OpenPGP.js (https://openpgpjs.org/) ships unmodified in
+scripts/vendor/openpgp-6.3.0/ and is licensed under the GNU Lesser General
 Public License, version 3.0 or any later version. That license supplements
 the GNU General Public License, version 3. Both texts follow and apply to
 OpenPGP.js only. See NOTICE for details.

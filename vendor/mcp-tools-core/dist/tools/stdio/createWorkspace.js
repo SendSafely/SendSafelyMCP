@@ -66,9 +66,9 @@ export async function handleCreateWorkspace(args, extra, ctx, cacheFor) {
 export function registerCreateWorkspace(mcp, ctx, cacheFor) {
     mcp.registerTool("create_workspace", {
         title: "Create Workspace",
-        description: "Create a new SendSafely Workspace (virtual data room) with the " +
-            "given name. Workspaces are persistent, end-to-end encrypted data " +
-            "rooms that support directory hierarchies (use create_directory) " +
+        description: "Create a new SendSafely Workspace with the " +
+            "given name. Workspaces are persistent, end-to-end encrypted " +
+            "packages that support directory hierarchies (use create_directory) " +
             "in addition to root-level files. " +
             "Implementation detail (so the agent can reason about failure " +
             "modes correctly): the SDK's createWorkspace endpoint does NOT " +

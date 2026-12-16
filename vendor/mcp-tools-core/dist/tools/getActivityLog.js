@@ -18,7 +18,7 @@ export function registerGetActivityLog(mcp, ctx) {
             "a Workspace owner sees in the SendSafely UI. Pagination is " +
             "supported via `row_index`; pass 0 (default) to get the first " +
             "page. Scope: this tool is meaningful only for WORKSPACE " +
-            "(virtual data room) packages — for TRANSFER and DROPZONE " +
+            "packages — for TRANSFER and DROPZONE " +
             "packages it returns an empty result, because their recipient " +
             "download / view history lives on the package itself under " +
             "`recipients[].confirmations` (surfaced to senders in the UI as " +

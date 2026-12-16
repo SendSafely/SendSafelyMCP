@@ -1,7 +1,7 @@
 {
   "name": "sendsafely",
   "displayName": "SendSafely",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Send and receive encrypted files and secure messages using SendSafely.",
   "author": {
     "name": "SendSafely",
