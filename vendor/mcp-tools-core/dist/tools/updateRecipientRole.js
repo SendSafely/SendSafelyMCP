@@ -18,7 +18,7 @@ export async function handleUpdateRecipientRole(args, extra, ctx) {
 export function registerUpdateRecipientRole(mcp, ctx) {
     mcp.registerTool("update_recipient_role", {
         title: "Update Recipient Role",
-        description: "Change a collaborator's role on a Workspace (virtual data room) " +
+        description: "Change a collaborator's role on a Workspace " +
             "package. SendSafely's Workspace roles are MANAGER, CONTRIBUTOR, " +
             "LIMITED_CONTRIBUTOR, and VIEWER — surface them to the user as " +
             "Manager / Contributor / Limited Contributor / Viewer for " +

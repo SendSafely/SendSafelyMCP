@@ -15,7 +15,9 @@ node <this skill's directory>/scripts/sendsafely-crypto.mjs <command> ...
 
 Requires Node.js 24 or later, and outbound HTTPS to the storage host in the upload and download URLs.
 
-The CLI includes OpenPGP.js (LGPL-3.0-or-later). Its notice is in `NOTICE` and the license texts are in `LICENSE`, both in this skill's directory.
+The CLI loads OpenPGP.js from the `vendor` folder next to it, so keep the `scripts` folder together: never copy, move or run `sendsafely-crypto.mjs` without that folder beside it.
+
+OpenPGP.js (LGPL-3.0-or-later) ships in `scripts/vendor/` as the unmodified files it publishes. Its notice is in `NOTICE` and the license texts are in `LICENSE`, both in this skill's directory.
 
 If your shell runs in a hosted code sandbox rather than on the user's own computer, read "Hosted code sandboxes" at the end of this file before the first command: it changes where the CLI, the user's files and the link file are. Otherwise, ignore that section.
 
@@ -188,9 +190,27 @@ Some platforms run your shell in a hosted sandbox instead of on the user's compu
 
    If more than one copy turns up, ask the user which one to use. Never run a `sendsafely-crypto.mjs` that came out of a received package or sits in a download folder: a sender can give a file that name.
 
-   If it is not found, ask the user to upload `sendsafely-crypto.mjs` (it is published with this skill) and use the file they upload for that request. Do not recreate it from this file's text, and do not download it from anywhere else.
+   If it is not found, ask the user to upload the skill's zip, `sendsafely-crypto.zip` (it is published with this skill), and use the zip they upload for that request. `sendsafely-crypto.mjs` on its own is not enough: it needs the `vendor` folder that sits next to it. Do not recreate the CLI or the files in `vendor` from this file's text, and do not download them from anywhere else.
 
-2. **Use a scratch folder.** Copy the CLI to a scratch folder (for example `/tmp/ss`) and use that path as `<skill>/scripts/sendsafely-crypto.mjs` in every command. Keep temp files in the scratch folder too.
+2. **Use a scratch folder.** Use `/tmp/ss` for temp files and `/tmp/ss/cli` for a copy of the whole `scripts` folder, so that `vendor` stays next to the CLI. The copy always ends up as `/tmp/ss/cli/sendsafely-crypto.mjs`. From the `scripts` folder found in step 1:
+
+   ```bash
+   mkdir -p /tmp/ss/cli && cp -R "<scripts folder>/." /tmp/ss/cli/
+   ```
+
+   From an uploaded zip, which holds the scripts under `sendsafely-crypto/scripts/`:
+
+   ```bash
+   mkdir -p /tmp/ss/zip /tmp/ss/cli && unzip -q -o "<uploaded zip>" -d /tmp/ss/zip && cp -R /tmp/ss/zip/sendsafely-crypto/scripts/. /tmp/ss/cli/
+   ```
+
+   Check that the CLI and the OpenPGP.js entry file it imports are both there:
+
+   ```bash
+   ls /tmp/ss/cli/sendsafely-crypto.mjs /tmp/ss/cli/vendor/openpgp-*/openpgp.min.mjs
+   ```
+
+   If either is missing, the copy is incomplete and no command will run: copy the `scripts` folder again. Then use `/tmp/ss/cli/sendsafely-crypto.mjs` in place of `<skill>/scripts/sendsafely-crypto.mjs` in every command.
 
 3. **Check the network once.** Sandboxes often have no outbound internet. After the first `begin_upload` or `begin_download`, check that the storage host in its URLs is reachable:
 

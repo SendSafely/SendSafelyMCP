@@ -76,4 +76,4 @@ A skill uploaded on its own still needs the SendSafely connector (`https://mcp.s
 
 Apache License 2.0. See [LICENSE](LICENSE).
 
-The `sendsafely-crypto` command-line tool includes OpenPGP.js, which is licensed under LGPL-3.0-or-later. See [NOTICE](skills/sendsafely-crypto/NOTICE) and [LICENSE](skills/sendsafely-crypto/LICENSE) in the skill's folder.
+The `sendsafely-crypto` command-line tool uses OpenPGP.js, which is licensed under LGPL-3.0-or-later and ships unmodified, as the files it publishes, in the skill's `scripts/vendor/` folder. See [NOTICE](skills/sendsafely-crypto/NOTICE) and [LICENSE](skills/sendsafely-crypto/LICENSE) in the skill's folder.

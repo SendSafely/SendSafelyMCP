@@ -20,3 +20,8 @@ the SendSafely JavaScript SDK (Apache-2.0), and is used as an unmodified npm
 dependency. The full license text is installed with the package at
 node_modules/openpgp/LICENSE and is available at
 https://www.gnu.org/licenses/lgpl-3.0.html.
+
+The SendSafely plugin under plugin/ in the public repository
+(https://github.com/SendSafely/SendSafelyMCP) is not part of this npm
+package. Its sendsafely-crypto skill ships an unmodified copy of OpenPGP.js
+beside its command-line tool; see plugin/skills/sendsafely-crypto/NOTICE in that repository.

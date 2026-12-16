@@ -4,34 +4,82 @@ Copyright 2026 SendSafely
 This product is licensed under the Apache License, Version 2.0. See the
 LICENSE file.
 
-scripts/sendsafely-crypto.mjs is a single-file build of the
-sendsafely-crypto command-line tool. It contains one third-party package,
-listed below because its license carries notice requirements.
+scripts/sendsafely-crypto.mjs is the sendsafely-crypto command-line tool. It
+is SendSafely's own code, not minified. It uses one third-party package,
+which ships beside it as separate files and is listed below because its
+license carries notice requirements.
 
 OpenPGP.js (npm package "openpgp"), version 6.3.0
 https://openpgpjs.org/
 https://github.com/openpgpjs/openpgpjs
 Licensed under the GNU Lesser General Public License, version 3.0 or any
-later version (LGPL-3.0-or-later). It is used as a library, its source is
-not modified, and it is included in scripts/sendsafely-crypto.mjs in
-minified form. The full license texts follow the Apache License in the
-LICENSE file in this folder: the LGPL, then the GNU General Public License,
-version 3, which the LGPL supplements.
+later version (LGPL-3.0-or-later). It is used as a library and is not
+modified. The files in scripts/vendor/openpgp-6.3.0/ are the minified
+"lightweight" build exactly as published in the npm package (its
+dist/lightweight/*.min.mjs files), so each can be checked against that
+package. To use another build of OpenPGP.js, replace the files in
+scripts/vendor/openpgp-6.3.0/, keeping that folder name and naming the entry
+module openpgp.min.mjs. It must be an ES module with the OpenPGP.js 6 API,
+and any files it imports go beside it.
+The full license texts follow the Apache License in the LICENSE file in this
+folder: the LGPL, then the GNU General Public License, version 3, which the
+LGPL supplements.
 
-The OpenPGP.js distribution carries these notices for components it
-includes:
+The minified files carry these notices for components they include:
 
 noble-ciphers - MIT License (c) 2023 Paul Miller (paulmillr.com)
 noble-curves - MIT License (c) 2022 Paul Miller (paulmillr.com)
 noble-hashes - MIT License (c) 2022 Paul Miller (paulmillr.com)
 
-It also includes these components, whose notices its distribution does not
+They also include these components, whose notices the minified files do not
 carry:
 
 fflate - MIT License (c) 2023 Arjun Barrett
 argon2id - MIT License (c) 2022 Proton AG, (c) 2017 Emil Bay
 @openpgp/unbzip2-stream - MIT License (c) 2017 Jan Boelsche, (c) 2011 antimatter15
 @openpgp/web-stream-tools - MIT License (c) 2018 Proton Technologies A.G.
+Miller-Rabin primality test (https://github.com/indutny/miller-rabin) - MIT License, Copyright Fedor Indutny, 2014
+
+The readable build of the same files (dist/lightweight/*.mjs in the npm
+package) carries the notices below. The minified files do not, so they are
+reproduced here.
+
+In openpgp.min.mjs:
+
+OpenPGP radix-64/base64 string encoding/decoding
+Copyright 2005 Herbert Hanewinkel, www.haneWIN.de
+
+OpenPGP encryption using RSA/AES
+Copyright 2005-2006 Herbert Hanewinkel, www.haneWIN.de
+
+Both are provided under these terms:
+
+This software is provided as-is, without express or implied warranty.
+Permission to use, copy, modify, distribute or sell this software, with or
+without fee, for any purpose and by any individual or organization, is hereby
+granted, provided that the above copyright notice and this paragraph appear
+in all copies. Distribution as a part of an application or binary must
+include the above copyright notice in the documentation and/or other materials
+provided with the application or distribution.
+
+In nacl-fast.min.mjs:
+
+TweetNaCl (http://tweetnacl.cr.yp.to/), derived from TweetNaCl version
+20140427. Ported in 2014 by Dmitry Chestnykh and Devi Mandiri. Public domain.
+
+In legacy_ciphers.min.mjs:
+
+cast5.js, a JavaScript implementation of CAST-128 - Copyright 2010
+pjacobs@xeekr.com. All rights reserved. Use of this source code is governed
+by a BSD-style license. Modified by Recurity Labs GmbH and by Herbert
+Hanewinkel, www.haneWIN.de.
+
+Cipher.js, a block-cipher algorithm implementation - Copyright(c) 2009
+Atsushi Oka (http://oka.nu/), distributed under the LGPL. Its main
+subroutines are written by Michiel van Everdingen
+(http://home.versatel.nl/MAvanEverdingen/index.html); all rights for these
+routines are reserved to Michiel van Everdingen. Modified by Recurity Labs
+GmbH.
 
 MIT License
 
