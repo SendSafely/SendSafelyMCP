@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "sendsafely",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Send and receive encrypted files and secure messages using SendSafely.",
   "author": {
     "name": "SendSafely",
@@ -12,33 +12,37 @@
   "license": "Apache-2.0",
   "keywords": [
     "sendsafely",
-    "secure file transfer",
-    "encryption",
-    "send files",
-    "receive files",
-    "secure message",
-    "workspace",
-    "cleanup",
-    "retention"
+    "encrypted file transfer",
+    "data protection",
+    "end-to-end encryption",
+    "secure file sharing",
+    "data sovereignty",
+    "compliance"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "SendSafely",
-        "shortDescription": "Send and receive encrypted files and secure messages using SendSafely.",
-        "longDescription": "Connects to your SendSafely account. Send files and secure messages, and open packages you received. Encryption and decryption run where your AI assistant runs its tools: on your own machine, or in the platform's code sandbox when the assistant is hosted. Find stale files, empty folders and dormant workspaces in your SendSafely Workspaces and clean up only what you approve.",
+        "shortDescription": "Encrypted data transfer plugin",
+        "longDescription": "End-to-end encrypted data transfer plug-in for AI Agents. Connects to your SendSafely account to send files and secure messages, download and view items you've received and manage your shared files. Encryption and decryption run where your AI assistant runs its tools: on your own machine, or in the platform's code sandbox when the assistant is hosted.\n\n**What you can do:**\n- **Send and receive files and messages:** View or download existing files and secure message, share new files, create new secure messages.\n\n- **Review packages:** List sent and received packages, see their files and recipients, and check status and expiration dates.\n- **Manage access:** See who has access, adjust expiration settings, remove recipients, change Workspace collaborator roles, and set phone numbers for SMS verification.\n- **Organize Workspaces:** Browse files and folders, create, rename, move, or delete folders, and rename or delete files.\n- **Monitor activity:** Use activity logs to check events such as who downloaded a file and when.\n\nSendSafely encrypts files end to end, and the connector works with your existing account permissions and your organization’s policies. Actions that change or delete data are clearly marked and will asks for your confirmation first.\n\n**Requirements:** A SendSafely Business or Enterprise account. Sign in to SendSafely when connecting the plugin.",
         "developerName": "SendSafely",
-        "category": "Productivity",
-        "capabilities": ["Read", "Write"],
-        "websiteURL": "https://explore.sendsafely.com",
+        "category": "Security",
+        "capabilities": [
+          "Interactive"
+        ],
+        "defaultPrompt": [
+          "Send report.pdf to alice@example.com using SendSafely.",
+          "Show me all of my received items from the last 10 days.",
+          "Run the Workspace Cleanup skill and show me stale files I can review for deletion."
+        ],
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png",
+        "websiteURL": "https://explore.sendsafely.com/mcp/",
+        "supportURL": "https://support.sendsafely.com/hc/en-us",
         "privacyPolicyURL": "https://explore.sendsafely.com/privacy/",
         "termsOfServiceURL": "https://explore.sendsafely.com/terms/",
-        "defaultPrompt": [
-          "Send report.pdf to alex@example.com with SendSafely",
-          "Clean up my SendSafely workspaces"
-        ],
-        "composerIcon": "./assets/icon.png",
-        "logo": "./assets/icon.png"
+        "brandColor": "#DB5B27",
+        "brandColorDark": "#DB5B27"
       }
     }
   }
