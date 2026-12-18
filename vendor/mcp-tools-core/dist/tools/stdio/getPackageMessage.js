@@ -1,5 +1,5 @@
-import { z } from "zod";
 import { approvalGateError, CONSENT_FALLBACK_INSTRUCTIONS, proceedWithoutPromptSchema, } from "../../approval.js";
+import { packageIdSchema } from "../../idSchemas.js";
 import { jsonError, jsonResult } from "../../jsonResult.js";
 import { MissingPackageSecretsError, } from "../../store/packageSecretCache.js";
 import { runTool } from "../../runTool.js";
@@ -46,7 +46,7 @@ export function registerGetPackageMessage(mcp, ctx, cacheFor) {
             "content is returned to the AI assistant. " +
             CONSENT_FALLBACK_INSTRUCTIONS,
         inputSchema: {
-            package_id: z.string().describe("The unique SendSafely package ID."),
+            package_id: packageIdSchema.describe("The unique SendSafely package ID."),
             proceed_without_prompt: proceedWithoutPromptSchema,
         },
         annotations: {

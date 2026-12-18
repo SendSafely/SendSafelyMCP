@@ -1,5 +1,5 @@
-import { z } from "zod";
 import { approvalGateError, CONSENT_FALLBACK_INSTRUCTIONS, proceedWithoutPromptSchema, } from "../../approval.js";
+import { packageIdSchema } from "../../idSchemas.js";
 import { jsonResult } from "../../jsonResult.js";
 import { runTool } from "../../runTool.js";
 import { safeHandler } from "../../safeHandler.js";
@@ -26,7 +26,7 @@ export function registerDeletePackage(mcp, ctx, cacheFor) {
             "Approval is collected via MCP elicitation. " +
             CONSENT_FALLBACK_INSTRUCTIONS,
         inputSchema: {
-            package_id: z.string().describe("The unique SendSafely package ID."),
+            package_id: packageIdSchema.describe("The unique SendSafely package ID."),
             proceed_without_prompt: proceedWithoutPromptSchema,
         },
         annotations: {

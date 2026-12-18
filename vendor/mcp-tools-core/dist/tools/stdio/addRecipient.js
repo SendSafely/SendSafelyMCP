@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { packageIdSchema } from "../../idSchemas.js";
 import { jsonError, jsonResult } from "../../jsonResult.js";
 import { MissingPackageSecretsError, } from "../../store/packageSecretCache.js";
 import { buildShareLinkMessage, classifyRecipientAddContext, promptAndApplyWorkspaceRole, tryBuildKeyedLink, } from "../../recipientAddContext.js";
@@ -96,7 +97,7 @@ export function registerAddRecipient(mcp, ctx, cacheFor) {
             "(5) Unfinalized Transfer / Dropzone being assembled → no reminder; " +
             "finalize_package will handle notifications.",
         inputSchema: {
-            package_id: z.string().describe("The unique SendSafely package ID."),
+            package_id: packageIdSchema.describe("The unique SendSafely package ID."),
             email: z.string().describe("Email address of the recipient to add."),
         },
         annotations: {

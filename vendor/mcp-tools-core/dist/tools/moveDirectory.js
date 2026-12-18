@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { packageIdSchema, recordIdSchema } from "../idSchemas.js";
 import { jsonResult } from "../jsonResult.js";
 import { runTool } from "../runTool.js";
 import { safeHandler } from "../safeHandler.js";
@@ -21,12 +21,10 @@ export function registerMoveDirectory(mcp, ctx) {
         description: "Move a directory to a new parent inside the same workspace " +
             "package. Both directories must belong to the same package.",
         inputSchema: {
-            package_id: z.string().describe("The unique SendSafely package ID."),
-            source_directory_id: z
-                .string()
+            package_id: packageIdSchema.describe("The unique SendSafely package ID."),
+            source_directory_id: recordIdSchema
                 .describe("The directory ID to move."),
-            target_directory_id: z
-                .string()
+            target_directory_id: recordIdSchema
                 .describe("The destination parent directory ID."),
         },
         annotations: {

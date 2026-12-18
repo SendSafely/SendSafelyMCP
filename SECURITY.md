@@ -11,8 +11,9 @@ In scope:
 
 - The code in this repository and in the published
   `@sendsafely/mcp-server-local` npm package: credential storage and lookup,
-  the approval gates in front of download, decrypt, upload, delete and
-  key-material operations, download-path handling, and tool input validation.
+  the approval gates in front of download, decrypt, upload, delete,
+  recipient removal and key-material operations, download-path handling, and
+  tool input validation.
 - A vulnerability in one of this package's dependencies where the way this
   package uses it is the problem. Please also report the issue to the
   dependency's maintainers.

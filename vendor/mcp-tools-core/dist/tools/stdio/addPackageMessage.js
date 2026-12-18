@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { packageIdSchema } from "../../idSchemas.js";
 import { jsonResult } from "../../jsonResult.js";
 import { MissingPackageSecretsError, } from "../../store/packageSecretCache.js";
 import { runTool } from "../../runTool.js";
@@ -24,7 +25,7 @@ export function registerAddPackageMessage(mcp, ctx, cacheFor) {
             "registered Trusted Device. The message is delivered alongside " +
             "any attached files when finalize_package runs.",
         inputSchema: {
-            package_id: z.string().describe("The unique SendSafely package ID."),
+            package_id: packageIdSchema.describe("The unique SendSafely package ID."),
             message: z.string().describe("The message text to encrypt and attach."),
         },
         annotations: {

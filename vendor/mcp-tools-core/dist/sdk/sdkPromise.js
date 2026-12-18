@@ -1,3 +1,4 @@
+import { isPackageIdOrCode } from "../idSchemas.js";
 import { SendSafelyApiError, oauthFailureKind } from "./oauthError.js";
 import { classifyHttpError, signedRequest } from "./signedFetch.js";
 function toErrorMessage(code, message) {
@@ -144,6 +145,9 @@ export async function packageInformationFromLink(ss, link) {
     const { packageCode, keyCode } = parseSecureLink(link);
     if (!packageCode) {
         throw new Error("Invalid SendSafely link: missing packageCode parameter.");
+    }
+    if (!isPackageIdOrCode(packageCode)) {
+        throw new Error("Invalid SendSafely link: malformed packageCode parameter.");
     }
     const info = await fetchPackageInfoRaw(ss, packageCode);
     return { ...info, keyCode };

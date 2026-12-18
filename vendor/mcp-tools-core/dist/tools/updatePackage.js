@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { packageIdSchema } from "../idSchemas.js";
 import { jsonError, jsonResult } from "../jsonResult.js";
 import { stripPackageSecrets } from "../store/packageSecretCache.js";
 import { runTool } from "../runTool.js";
@@ -71,7 +72,7 @@ export function registerUpdatePackage(mcp, ctx) {
             "Supported on TRANSFER and DROPZONE packages only; SendSafely " +
             "rejects this field for WORKSPACE packages.",
         inputSchema: {
-            package_id: z.string().describe("The unique SendSafely package ID."),
+            package_id: packageIdSchema.describe("The unique SendSafely package ID."),
             label: z
                 .string()
                 .max(255)

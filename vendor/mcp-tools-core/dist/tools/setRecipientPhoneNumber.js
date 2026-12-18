@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { packageIdSchema, recordIdSchema } from "../idSchemas.js";
 import { jsonResult } from "../jsonResult.js";
 import { runTool } from "../runTool.js";
 import { safeHandler } from "../safeHandler.js";
@@ -21,8 +22,8 @@ export function registerSetRecipientPhoneNumber(mcp, ctx) {
             "existing recipient. No outbound SMS is sent at this point — it " +
             "only configures the contact info.",
         inputSchema: {
-            package_id: z.string().describe("The unique SendSafely package ID."),
-            recipient_id: z.string().describe("The unique recipient ID."),
+            package_id: packageIdSchema.describe("The unique SendSafely package ID."),
+            recipient_id: recordIdSchema.describe("The unique recipient ID."),
             phone_number: z
                 .string()
                 .describe("Phone number for SMS verification."),
