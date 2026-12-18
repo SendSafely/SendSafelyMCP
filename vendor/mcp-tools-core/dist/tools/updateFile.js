@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { packageIdSchema, recordIdSchema } from "../idSchemas.js";
 import { jsonResult } from "../jsonResult.js";
 import { runTool } from "../runTool.js";
 import { safeHandler } from "../safeHandler.js";
@@ -24,8 +25,8 @@ export function registerUpdateFile(mcp, ctx) {
             "TRANSFER packages can't have files renamed. Check `packageType` " +
             "with get_package_information first if the packageType is not already known.",
         inputSchema: {
-            package_id: z.string().describe("The unique SendSafely package ID."),
-            file_id: z.string().describe("The unique file ID."),
+            package_id: packageIdSchema.describe("The unique SendSafely package ID."),
+            file_id: recordIdSchema.describe("The unique file ID."),
             file_name: z.string().describe("New display name for the file."),
         },
         annotations: {

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { packageIdSchema, recordIdSchema } from "../idSchemas.js";
 import { jsonError, jsonResult } from "../jsonResult.js";
 import { runTool } from "../runTool.js";
 import { safeHandler } from "../safeHandler.js";
@@ -36,10 +37,9 @@ export function registerCreateDirectory(mcp, ctx) {
             "in that case). Workspace packages only — regular Transfer " +
             "packages don't support directories.",
         inputSchema: {
-            package_id: z.string().describe("The unique SendSafely workspace package ID."),
+            package_id: packageIdSchema.describe("The unique SendSafely workspace package ID."),
             directory_name: z.string().describe("Name for the new directory."),
-            parent_directory_id: z
-                .string()
+            parent_directory_id: recordIdSchema
                 .optional()
                 .describe("Parent directory ID to nest under. Omit to create at the workspace root."),
         },

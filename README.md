@@ -316,7 +316,7 @@ The server exposes 38 tools. Tools marked **approval** pause and ask for your co
 |---|---|
 | `update_package` | Changes package settings: name, expiration, watermarking, save/print restrictions |
 | `update_recipient_role` | Changes a recipient's role on a workspace |
-| `remove_recipient` | Removes a recipient from a package |
+| `remove_recipient` | Removes a recipient from a package. **approval** |
 | `update_file` | Renames a file in a workspace or Dropzone package |
 | `delete_file` | Permanently deletes a file from a package. **approval** |
 | `delete_package` | Permanently deletes a package. **approval** |
@@ -342,13 +342,14 @@ The server runs on your machine and talks to SendSafely with your API key, so an
 - Reading a downloaded file (`read_downloaded_file`) or a secure message (`get_package_message`) hands the decrypted contents to the AI assistant.
 - Uploading a file (`upload_file`) reads a file from your machine and encrypts it into a package.
 - Deleting a package, file, or directory is irreversible.
+- Removing a recipient (`remove_recipient`) takes away their access to the package.
 - Unlocking a package Keycode (`get_package_keycode`) and registering a Trusted Device (`generate_trusted_device_keypair`) touch your account's key material.
 
 How that confirmation works depends on your client:
 
 **Tier 1, MCP elicitation** (Claude Code 2.1.76 and later from the command line, and other clients that advertise the capability): the server pauses the tool call and the client shows you a real approve/decline prompt before the operation runs. The prompt is rendered by the client, outside the assistant's control, so the assistant cannot answer it for you.
 
-**Tier 2, chat-mediated consent** (Claude Desktop at the time of writing, and any other client without elicitation): the server has no way to prompt you directly. The first call to a gated tool is refused, and the assistant is instructed to ask you in the chat and, only if you agree, call the tool again with a `proceed_without_prompt` flag. The server cannot verify that the assistant actually asked, so on these clients the safeguard rests on the assistant following its instructions. If you want a hard guarantee that nothing is decrypted or deleted without a prompt you can see, use a Tier 1 client.
+**Tier 2, chat-mediated consent** (Claude Desktop at the time of writing, and any other client without elicitation): the server has no way to prompt you directly. The first call to a gated tool is refused, and the assistant is instructed to ask you in the chat and, only if you agree, call the tool again with a `proceed_without_prompt` flag. The server cannot verify that the assistant actually asked, so on these clients the safeguard rests on the assistant following its instructions. If you want a hard guarantee that nothing is decrypted or deleted, and no recipient is removed, without a prompt you can see, use a Tier 1 client.
 
 **Known client issue (October 2026):** the Claude Code desktop app renders neither the elicitation prompt nor the Tier 2 yes/no fallback, so approval-gated tools do not complete there. The Claude Code command line and the Cowork desktop app both work; use one of those with this server until the desktop app is fixed.
 
@@ -362,7 +363,7 @@ Your API secret and Trusted Device private keys live in the OS keychain and neve
 
 ## Troubleshooting
 
-> **Approval prompts are expected.** Downloading or uploading files, reading decrypted file contents or secure messages, deleting packages, files, or directories, unlocking a package Keycode, generating a Trusted Device key pair, and disclosing a new package's keyed link all pause and ask for your confirmation before proceeding. Adding a recipient to a workspace asks which role to give them once they are added. Approving is safe and intended; this is not an error. If your client cannot show prompts, see [Security model](#security-model) above.
+> **Approval prompts are expected.** Downloading or uploading files, reading decrypted file contents or secure messages, deleting packages, files, or directories, removing a recipient, unlocking a package Keycode, generating a Trusted Device key pair, and disclosing a new package's keyed link all pause and ask for your confirmation before proceeding. Adding a recipient to a workspace asks which role to give them once they are added. Approving is safe and intended; this is not an error. If your client cannot show prompts, see [Security model](#security-model) above.
 
 | Symptom | Fix |
 |---|---|

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { packageIdSchema } from "../../idSchemas.js";
 import { jsonError, jsonResult } from "../../jsonResult.js";
 import { MissingPackageSecretsError, } from "../../store/packageSecretCache.js";
 import { runTool } from "../../runTool.js";
@@ -41,7 +42,7 @@ export function registerFinalizeUndisclosedPackage(mcp, ctx, cacheFor) {
             "because get_package_keycode unlocked it via a registered Trusted " +
             "Device.",
         inputSchema: {
-            package_id: z.string().describe("The unique SendSafely package ID."),
+            package_id: packageIdSchema.describe("The unique SendSafely package ID."),
             password: z
                 .string()
                 .min(1)

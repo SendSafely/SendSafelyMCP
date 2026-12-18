@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { packageIdSchema, recordIdSchema } from "../idSchemas.js";
 import { jsonResult } from "../jsonResult.js";
 import { runTool } from "../runTool.js";
 import { safeHandler } from "../safeHandler.js";
@@ -17,10 +17,9 @@ export function registerGetFileInformation(mcp, ctx) {
             "Pass `directory_id` for files inside a workspace directory; omit " +
             "for files at the package root.",
         inputSchema: {
-            package_id: z.string().describe("The unique SendSafely package ID."),
-            file_id: z.string().describe("The unique file ID."),
-            directory_id: z
-                .string()
+            package_id: packageIdSchema.describe("The unique SendSafely package ID."),
+            file_id: recordIdSchema.describe("The unique file ID."),
+            directory_id: recordIdSchema
                 .optional()
                 .describe("Workspace directory ID; omit for root-level files."),
         },

@@ -1,6 +1,7 @@
 import path from "node:path";
 import { z } from "zod";
 import { approvalGateError, CONSENT_FALLBACK_INSTRUCTIONS, proceedWithoutPromptSchema, } from "../../approval.js";
+import { packageIdSchema, recordIdSchema } from "../../idSchemas.js";
 import { jsonError, jsonResult } from "../../jsonResult.js";
 import { MissingPackageSecretsError, } from "../../store/packageSecretCache.js";
 import { runTool } from "../../runTool.js";
@@ -49,12 +50,11 @@ export function registerUploadFile(mcp, ctx, cacheFor) {
             "requires user approval, collected via MCP elicitation. " +
             CONSENT_FALLBACK_INSTRUCTIONS,
         inputSchema: {
-            package_id: z.string().describe("The unique SendSafely package ID."),
+            package_id: packageIdSchema.describe("The unique SendSafely package ID."),
             file_path: z
                 .string()
                 .describe("Absolute path to the local file to upload."),
-            directory_id: z
-                .string()
+            directory_id: recordIdSchema
                 .optional()
                 .describe("Workspace directory ID. Omit to upload to the package root."),
             proceed_without_prompt: proceedWithoutPromptSchema,

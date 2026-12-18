@@ -1,8 +1,10 @@
 import { z } from "zod";
+import { packageIdSchema, recordIdSchema } from "../idSchemas.js";
 import { jsonResult } from "../jsonResult.js";
 import { runTool } from "../runTool.js";
 import { safeHandler } from "../safeHandler.js";
 import { getDirectory } from "../sdk/sdkPromise.js";
+const DIRECTORY_SORT_FIELDS = ["name", "date", "fileExpiration"];
 export async function handleGetDirectory(args, extra, ctx) {
     return runTool("get_directory", "Failed to retrieve directory listing", async () => {
         const client = await ctx.getClient(extra);
@@ -18,8 +20,8 @@ export function registerGetDirectory(mcp, ctx) {
             "`sort_field` and `sort_order` control ordering. Defaults are " +
             "page 0, sort by name ascending.",
         inputSchema: {
-            package_id: z.string().describe("The unique SendSafely package ID."),
-            directory_id: z.string().describe("The directory ID to list."),
+            package_id: packageIdSchema.describe("The unique SendSafely package ID."),
+            directory_id: recordIdSchema.describe("The directory ID to list."),
             directory_index: z
                 .number()
                 .int()
@@ -33,7 +35,7 @@ export function registerGetDirectory(mcp, ctx) {
                 .optional()
                 .describe("Pagination offset for files."),
             sort_field: z
-                .string()
+                .enum(DIRECTORY_SORT_FIELDS)
                 .optional()
                 .describe("Field to sort by; defaults to 'name'."),
             sort_order: z

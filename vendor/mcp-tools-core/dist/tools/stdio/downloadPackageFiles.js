@@ -1,6 +1,7 @@
 import path from "node:path";
 import { z } from "zod";
 import { approvalGateError, CONSENT_FALLBACK_INSTRUCTIONS, proceedWithoutPromptSchema, } from "../../approval.js";
+import { packageIdSchema } from "../../idSchemas.js";
 import { jsonError, jsonResult } from "../../jsonResult.js";
 import { MissingPackageSecretsError, } from "../../store/packageSecretCache.js";
 import { runTool } from "../../runTool.js";
@@ -187,8 +188,7 @@ export function registerDownloadPackageFiles(mcp, ctx, cacheFor) {
                 .optional()
                 .describe("Full SendSafely secure link including the #keyCode= fragment. " +
                 "Provide this OR package_id."),
-            package_id: z
-                .string()
+            package_id: packageIdSchema
                 .optional()
                 .describe("The unique SendSafely package ID. Use instead of link when the " +
                 "package's Keycode is already cached (via get_package_keycode " +

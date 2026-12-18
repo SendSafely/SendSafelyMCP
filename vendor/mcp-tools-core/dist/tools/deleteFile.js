@@ -1,5 +1,5 @@
-import { z } from "zod";
 import { approvalGateError, CONSENT_FALLBACK_INSTRUCTIONS, proceedWithoutPromptSchema, } from "../approval.js";
+import { packageIdSchema, recordIdSchema } from "../idSchemas.js";
 import { jsonResult } from "../jsonResult.js";
 import { runTool } from "../runTool.js";
 import { safeHandler } from "../safeHandler.js";
@@ -35,10 +35,9 @@ export function registerDeleteFile(mcp, ctx) {
             "Approval is collected via MCP elicitation. " +
             CONSENT_FALLBACK_INSTRUCTIONS,
         inputSchema: {
-            package_id: z.string().describe("The unique SendSafely package ID."),
-            file_id: z.string().describe("The unique file ID."),
-            directory_id: z
-                .string()
+            package_id: packageIdSchema.describe("The unique SendSafely package ID."),
+            file_id: recordIdSchema.describe("The unique file ID."),
+            directory_id: recordIdSchema
                 .optional()
                 .describe("Workspace directory ID. Omit for root-level files."),
             proceed_without_prompt: proceedWithoutPromptSchema,

@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { packageIdSchema } from "../idSchemas.js";
 import { jsonResult } from "../jsonResult.js";
 import { stripPackageSecrets } from "../store/packageSecretCache.js";
 import { runTool } from "../runTool.js";
@@ -47,7 +47,7 @@ export function registerGetPackageInformation(mcp, ctx) {
             "This tool doesn't return the package Keycode, so it can't be " +
             "used to unlock or read package contents.",
         inputSchema: {
-            package_id: z.string().describe("The unique SendSafely package ID."),
+            package_id: packageIdSchema.describe("The unique SendSafely package ID."),
         },
         annotations: {
             readOnlyHint: true,
