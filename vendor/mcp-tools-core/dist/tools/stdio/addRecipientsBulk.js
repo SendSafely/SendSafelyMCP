@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { packageIdSchema } from "../../idSchemas.js";
 import { jsonError, jsonResult } from "../../jsonResult.js";
 import { MissingPackageSecretsError, } from "../../store/packageSecretCache.js";
 import { buildShareLinkMessage, classifyRecipientAddContext, promptAndApplyWorkspaceRole, tryBuildKeyedLink, } from "../../recipientAddContext.js";
@@ -94,7 +95,7 @@ export function registerAddRecipientsBulk(mcp, ctx, cacheFor) {
             "role is applied to every added collaborator via " +
             "update_recipient_role automatically.",
         inputSchema: {
-            package_id: z.string().describe("The unique SendSafely package ID."),
+            package_id: packageIdSchema.describe("The unique SendSafely package ID."),
             emails: z
                 .array(z.string())
                 .min(1)

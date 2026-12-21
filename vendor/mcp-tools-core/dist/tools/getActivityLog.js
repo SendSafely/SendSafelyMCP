@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { packageIdSchema } from "../idSchemas.js";
 import { jsonResult } from "../jsonResult.js";
 import { runTool } from "../runTool.js";
 import { safeHandler } from "../safeHandler.js";
@@ -26,7 +27,7 @@ export function registerGetActivityLog(mcp, ctx) {
             "Classify with `packageType` before choosing between this tool " +
             "and get_package_information.",
         inputSchema: {
-            package_id: z.string().describe("The unique SendSafely package ID."),
+            package_id: packageIdSchema.describe("The unique SendSafely package ID."),
             row_index: z
                 .number()
                 .int()

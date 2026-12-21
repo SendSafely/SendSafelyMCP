@@ -1,6 +1,6 @@
 import { chmod, lstat, mkdir, realpath } from "node:fs/promises";
 import path from "node:path";
-const PACKAGE_ID_PATTERN = /^[A-Z0-9]{4}-[A-Z0-9]{4}$/;
+import { PACKAGE_ID_PATTERN } from "../idSchemas.js";
 export function assertSafePackageId(packageId) {
     if (!PACKAGE_ID_PATTERN.test(packageId)) {
         throw new Error("Refusing to use package id: expected the XXXX-XXXX format " +

@@ -1,5 +1,5 @@
-import { z } from "zod";
 import { approvalGateError, CONSENT_FALLBACK_INSTRUCTIONS, proceedWithoutPromptSchema, } from "../../approval.js";
+import { packageIdSchema, recordIdSchema } from "../../idSchemas.js";
 import { jsonError, jsonResult } from "../../jsonResult.js";
 import { ACTIVE_KEY_ID } from "../../store/keyStore.js";
 import {} from "../../store/packageSecretCache.js";
@@ -99,9 +99,8 @@ export function registerGetPackageKeycode(mcp, ctx, cacheFor, keyStore) {
             "user is prompted before the Trusted Device is used. " +
             CONSENT_FALLBACK_INSTRUCTIONS,
         inputSchema: {
-            package_id: z.string().describe("The unique SendSafely package ID."),
-            public_key_id: z
-                .string()
+            package_id: packageIdSchema.describe("The unique SendSafely package ID."),
+            public_key_id: recordIdSchema
                 .optional()
                 .describe("Optional. The publicKeyId of the Trusted Device key pair to " +
                 "use for decryption — the same id returned by " +

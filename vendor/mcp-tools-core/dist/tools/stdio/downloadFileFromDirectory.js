@@ -1,6 +1,6 @@
 import path from "node:path";
-import { z } from "zod";
 import { approvalGateError, CONSENT_FALLBACK_INSTRUCTIONS, proceedWithoutPromptSchema, } from "../../approval.js";
+import { packageIdSchema, recordIdSchema } from "../../idSchemas.js";
 import { jsonError, jsonResult } from "../../jsonResult.js";
 import { MissingPackageSecretsError, } from "../../store/packageSecretCache.js";
 import { runTool } from "../../runTool.js";
@@ -76,9 +76,9 @@ export function registerDownloadFileFromDirectory(mcp, ctx, cacheFor) {
             "requires user approval, collected via MCP elicitation. " +
             CONSENT_FALLBACK_INSTRUCTIONS,
         inputSchema: {
-            package_id: z.string().describe("The unique SendSafely package ID."),
-            directory_id: z.string().describe("Workspace directory ID."),
-            file_id: z.string().describe("The unique file ID inside the directory."),
+            package_id: packageIdSchema.describe("The unique SendSafely package ID."),
+            directory_id: recordIdSchema.describe("Workspace directory ID."),
+            file_id: recordIdSchema.describe("The unique file ID inside the directory."),
             proceed_without_prompt: proceedWithoutPromptSchema,
         },
         annotations: {

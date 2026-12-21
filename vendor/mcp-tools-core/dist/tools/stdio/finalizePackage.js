@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { packageIdSchema } from "../../idSchemas.js";
 import { jsonError, jsonResult } from "../../jsonResult.js";
 import { MissingPackageSecretsError, } from "../../store/packageSecretCache.js";
 import { runTool } from "../../runTool.js";
@@ -90,7 +91,7 @@ export function registerFinalizePackage(mcp, ctx, cacheFor) {
             "`notify_error`) — package is still published; user must share the " +
             "link manually.",
         inputSchema: {
-            package_id: z.string().describe("The unique SendSafely package ID."),
+            package_id: packageIdSchema.describe("The unique SendSafely package ID."),
             auto_notify: z
                 .boolean()
                 .describe("REQUIRED. Whether SendSafely should automatically email the " +

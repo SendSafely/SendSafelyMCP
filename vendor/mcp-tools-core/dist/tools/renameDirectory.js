@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { packageIdSchema, recordIdSchema } from "../idSchemas.js";
 import { jsonResult } from "../jsonResult.js";
 import { runTool } from "../runTool.js";
 import { safeHandler } from "../safeHandler.js";
@@ -20,8 +21,8 @@ export function registerRenameDirectory(mcp, ctx) {
         title: "Rename Directory",
         description: "Rename a directory inside a workspace package.",
         inputSchema: {
-            package_id: z.string().describe("The unique SendSafely package ID."),
-            directory_id: z.string().describe("The directory ID to rename."),
+            package_id: packageIdSchema.describe("The unique SendSafely package ID."),
+            directory_id: recordIdSchema.describe("The directory ID to rename."),
             directory_name: z.string().describe("New name for the directory."),
         },
         annotations: {

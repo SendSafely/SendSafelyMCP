@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { packageIdSchema } from "../../idSchemas.js";
 import { jsonError, jsonResult } from "../../jsonResult.js";
 import { MissingPackageSecretsError, } from "../../store/packageSecretCache.js";
 import { buildShareLinkMessage, classifyRecipientAddContext, promptAndApplyWorkspaceRole, tryBuildKeyedLink, } from "../../recipientAddContext.js";
@@ -86,7 +87,7 @@ export function registerAddRecipientWithSms(mcp, ctx, cacheFor) {
             "collaborator's role (default VIEWER; alternatives CONTRIBUTOR or " +
             "MANAGER) and applies it automatically via update_recipient_role.",
         inputSchema: {
-            package_id: z.string().describe("The unique SendSafely package ID."),
+            package_id: packageIdSchema.describe("The unique SendSafely package ID."),
             email: z
                 .string()
                 .describe("Recipient's email address (e.g. 'alice@example.com')."),
